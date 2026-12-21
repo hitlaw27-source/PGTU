@@ -1,0 +1,20 @@
+dataset: cityscapes
+data_root: data/cityscapes
+nclass: 19
+crop_size: 798
+epochs: 180
+batch_size: 8
+lr: 5.0e-06
+lr_multi: 40.0
+criterion:
+  name: OHEM
+  kwargs:
+    ignore_index: 255
+    thresh: 0.7
+    min_kept: 200000
+conf_thresh: 0.95
+model: dpt
+backbone: dinov2_small
+lock_backbone: false
+labeled_count: 744
+log_interval: 10
